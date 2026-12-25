@@ -1,6 +1,6 @@
 # StageWall manual
 
-**Version 1.4.0 · for Mac (Apple silicon and Intel) and Windows**
+**Version 1.4.1 · for Mac (Apple silicon and Intel) and Windows**
 
 StageWall Production is a **Virtual Stage** and playback system for LED screens. You build your LED stage in 3D, put content on its screens, map the outputs, and play the show live on display computers across the network.
 
@@ -13,7 +13,7 @@ It comes as two apps, each for **macOS and Windows**:
 
 Mac and Windows computers mix freely: a Mac Production can drive Windows display computers, and a Windows Production can drive Macs. Shows, projects and media are the same on both.
 
-There is also a web version, **StageWall Previz** ([clintondue/3D-LED-Visualizer-web](https://github.com/clintondue/3D-LED-Visualizer-web)), for designing in a browser. It opens and saves the same show files.
+There is also a web version, **StageWall Previz**, for designing and showing a stage in a browser: **[open StageWall Previz](https://clintondue.github.io/3D-LED-Visualizer-web/)**. It opens and saves the same show files. See [StageWall Previz](#stagewall-previz).
 
 ## Contents
 
@@ -25,6 +25,7 @@ There is also a web version, **StageWall Previz** ([clintondue/3D-LED-Visualizer
   - [Which version am I running?](#which-version-am-i-running)
 - [Quick start](#quick-start)
 - [Using StageWall Production](#using-stagewall-production)
+  - [Demo show](#demo-show)
   - [Projects](#projects)
   - [Screens and media](#screens-and-media)
   - [Media formats](#media-formats)
@@ -36,17 +37,25 @@ There is also a web version, **StageWall Previz** ([clintondue/3D-LED-Visualizer
   - [Phone remote](#phone-remote)
   - [NDI output](#ndi-output)
   - [Wall Patch](#wall-patch)
-  - [Shows work in the web version too](#shows-work-in-the-web-version-too)
+- [StageWall Previz](#stagewall-previz)
+  - [What you need](#what-you-need)
+  - [What you can do](#what-you-can-do)
+  - [Previz or Production?](#previz-or-production)
+  - [Saving](#saving)
+  - [Moving shows between Previz and Production](#moving-shows-between-previz-and-production)
 - [Screen Deck](#screen-deck)
   - [StageWall Display](#stagewall-display)
   - [Controlling display computers from Production](#controlling-display-computers-from-production)
   - [Prepare Show](#prepare-show)
   - [How the show reaches display computers](#how-the-show-reaches-display-computers)
   - [Health and safety nets](#health-and-safety-nets)
+  - [If the main computer fails](#if-the-main-computer-fails)
+  - [Hardware Test](#hardware-test)
   - [System refresh rate](#system-refresh-rate)
   - [Network](#network)
   - [Show control (OSC, HTTP, MIDI)](#show-control-osc-http-midi)
 - [Troubleshooting](#troubleshooting)
+  - [Updates](#updates)
   - [Sending a crash report](#sending-a-crash-report)
 
 ---
@@ -55,8 +64,8 @@ There is also a web version, **StageWall Previz** ([clintondue/3D-LED-Visualizer
 
 | | Mac (macOS) | Windows |
 |---|---|---|
-| **StageWall Production** | `StageWall-Production-1.4.0-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Production Setup.exe` |
-| **StageWall Display** | `StageWall-Display-1.4.0-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Display Setup.exe` |
+| **StageWall Production** | `StageWall-Production-1.4.1-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Production Setup.exe` |
+| **StageWall Display** | `StageWall-Display-1.4.1-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Display Setup.exe` |
 
 - **Installers:** [StageWall-Downloads ▸ latest release](https://github.com/clintondue/StageWall-Downloads/releases/latest).
 
@@ -130,6 +139,12 @@ The build code comes from the app's own code, so StageWall Production and StageW
 
 On Windows, use **Ctrl** where this guide says Cmd.
 
+### Demo show
+
+The first time StageWall Production opens, it offers a **demo show**: a finished stage with four screens, three scenarios, video and music. It plays straight away. Press **1**, **2** and **3** to change the scene and **Space** to pause, and drag in the Virtual Stage to look around.
+
+It's a normal project in **Documents/StageWall/StageWall Demo**, so change whatever you like. **Help ▸ Open the Demo Show** opens it again, or starts again with a new copy.
+
 ### Projects
 
 Every show lives in its own project folder in **Documents/StageWall**:
@@ -148,11 +163,13 @@ Documents/StageWall/Gala Night/
 
 - **New** asks for the project name and creates its folder. A name that's already used is refused.
 - Media you load is **copied** into the project's folders; your original files stay where they are.
+- If something can't be saved, for example because the drive is full, a red bar says what and stays until it is saved. Closing Production saves the last changes first.
 - The show saves itself a moment after every change. **Save** (Cmd/Ctrl+S) saves it right away.
 - **Open** a show from anywhere (.zip or .json): Production makes a project folder for it and copies its media in. Opening a project's own .json opens it in place.
 - Production reopens the project you last worked on when it starts.
 - **File ▸ Show Project Folder** opens the current project's folder.
-- **Version history:** while you work, Production keeps a version of the show every 5 minutes (the last 20) in the project's `history` folder. **File ▸ Restore a Previous Version** lists them; restoring one keeps the show you leave in the list too.
+- **Version history:** while you work, Production keeps a version of the show every 5 minutes (the last 20) in the project's `history` folder. **File ▸ Restore a Previous Version** lists them; restoring one keeps the show you leave in the list too. It also keeps the show as it was before each StageWall update.
+- **Shows from other versions:** a newer StageWall opens shows from every earlier version. The first time it does, it keeps the show as the earlier version left it. If a show was made with a newer StageWall than yours, Production opens it and tells you.
 - **File ▸ Media Library** lists every media file of the show: its size, picture size and length, where it's used, and **Show in Folder**. Files that went missing from the project folder are listed with **Find…**, which puts the file you pick back everywhere it was used. Videos larger than 4096 px are flagged (see below).
 - **File ▸ Clear Unused Media** (also a button in the Media Library) lists the files in the project folder that no scenario uses, and moves them to the Trash or Recycle Bin. The `original` folder is left alone. Undo and previous versions of the show can't bring back media that was cleared.
 
@@ -303,6 +320,8 @@ Without the code, close Production and start it once with `--reset-pin`:
 
 **File ▸ NDI Output…** sends the composition, or one LED screen, to other programs on the network as an NDI source: up to 4 of them, up to 3840 pixels wide and 60 pictures a second. It is sent by the Production computer, which needs the free NDI Tools or NDI Runtime from [ndi.video](https://ndi.video), and Production has to stay open. The picture only, without sound.
 
+NDI® is a registered trademark of Vizrt NDI AB. More about NDI: [ndi.video](https://ndi.video/).
+
 ### Wall Patch
 
 Click **Wall Patch** in the top bar to open it in its own window. The **3D stage shows the Composition**: each LED screen shows its own real-size area of it. The **outputs** are what goes to your devices.
@@ -322,7 +341,44 @@ Click **Wall Patch** in the top bar to open it in its own window. The **3D stage
 - **File ▸ Export Pixel Maps** saves a picture of each output at its resolution, showing every slice with its size, position and the part of the composition it shows, plus **Slices.csv** with every slice's numbers: what you need to set up LED processors.
 - **Full resolution:** display computers draw each output at its real pixel size, up to 16384 px, and draw only the part of the composition their outputs use, at exactly the detail they show. A very wide composition no longer loses sharpness.
 
-### Shows work in the web version too
+---
+
+## StageWall Previz
+
+**[Open StageWall Previz](https://clintondue.github.io/3D-LED-Visualizer-web/)** · in StageWall Production: **Help ▸ Open the Web Version**
+
+StageWall Previz is the design part of StageWall as a web page. Use it to plan a stage before the show, to work on a computer without StageWall Production, or to show a client the stage in 3D. There is nothing to install and no account. Your shows and media stay on your computer: they aren't uploaded.
+
+### What you need
+
+A computer with an up-to-date browser, such as Chrome, Edge, Firefox or Safari, and hardware acceleration turned on in its settings. If the 3D view doesn't start, try another browser or restart the computer.
+
+### What you can do
+
+- Build the stage from flat, curved, ribbon, column, floor, ceiling, arc and cylinder screens, import OBJ models, and add people for scale.
+- Put pictures, videos, test patterns and layers on the screens, and add sound.
+- Make scenarios with crossfades, and play them with **Go** or the keys 1–9.
+- Look at the stage from front of house, wide, side or top, or move the camera freely.
+
+### Previz or Production?
+
+| | StageWall Previz | StageWall Production |
+|---|---|---|
+| Runs in | A browser | An app for Mac and Windows |
+| 3D stage, screens, scenarios, layers, timeline | Yes | Yes |
+| Media | What the browser can play, such as MP4 (H.264), WebM, PNG and JPG; no HAP | Nearly every format, converted to HAP, WAV and PNG |
+| PDF, PowerPoint and Keynote | Only a PDF's current page, from a show exported by Production | Yes |
+| Wall Patch and output windows | No | Yes |
+| Display computers | No | Yes |
+| Live inputs, NDI and show control | No | Yes |
+
+For the show itself, use StageWall Production.
+
+### Saving
+
+Press **Save** to keep a show: with media it becomes one **.zip** with everything inside (up to 4 GB), without media a small **.json**. The browser remembers the stage by itself, but not its media, so save before you close the page.
+
+### Moving shows between Previz and Production
 
 - **From Production to StageWall Previz:** **File ▸ Export for StageWall Previz…** (Cmd/Ctrl+Shift+E) saves one **.zip** with the show and all its media. Open it in Previz with **Open** and everything is there, media included. A project's own .json also opens in Previz, but without its media: a .json never contains media files.
 - **From StageWall Previz to Production:** save in Previz (a show with media saves as a .zip) and **Open** it in Production. Production makes a project folder for it and copies the media in.
@@ -409,7 +465,34 @@ The window says **Ready for the show**, or lists what to fix with a button that 
 - **Watchdog:** if StageWall Display's page crashes, or stops responding for 8 seconds, it restarts by itself and rejoins the show.
 - **Crash logs:** both apps keep a log of crashes and errors on the computer. After a crash, Production offers to save a report; a display computer only writes its log, so nothing appears on stage. See [Sending a crash report](#sending-a-crash-report).
 - **Start at Login:** StageWall Display's File menu can start it when you log in (Mac and Windows), for unattended display computers.
-- **Backup Production:** a second Production can stand by for the main one. Open the same project on it (copy the project folder), and in its **Screen Deck** panel set **Backup for** to the main Production. It watches the main one every second and learns its display computers. If the main one stops answering for 3 seconds, the backup adds those display computers and takes over at the exact frame they're playing, without a jump. It then stays in charge until you choose otherwise.
+- **Backup Production:** a second Production can stand by for the main one, on another computer on the same network. See [If the main computer fails](#if-the-main-computer-fails).
+
+### If the main computer fails
+
+**The Production computer** can have a backup:
+
+1. Install StageWall Production, the same version, on a second computer on the same network.
+2. There, open **Screen Deck** and set **Backup for** to the main Production.
+3. Leave **Keep the same show here** on. The backup copies the main one's project with all its media into a folder of its own, **Name (backup)**, and follows every change. The line below says when it was last checked.
+
+The display computers don't stop when Production does. When the main Production hasn't answered for about 3 seconds, the backup takes them over at the frame they are playing, and you go on from there. It stays in charge, also after a restart and when the main one is back.
+
+To give the show back: on the backup, set **Backup for** to **Off**, **Remove** the display computers, and add them on the main Production. Then choose **Backup for** again. What you changed on the backup meanwhile isn't sent to the main one; it's in the backup's **File ▸ Restore a Previous Version**.
+
+- Outputs, displays and scenarios come along. Settings of the computer itself don't: show control ports, timecode input, sound output and the phone remote. Set those on the backup too.
+- MIDI, OSC and timecode have to reach both computers.
+- If a display computer has a show network password, the backup asks for it once in Screen Deck. Without it, the backup can't take that one over.
+- The first copy of a big show takes a while. Wait until the backup says it has the same show.
+
+**A display computer** can have a spare: see **Spare display computer** under [Screen Deck](#screen-deck). Its outputs go to the backup inputs of your LED processors.
+
+Try both before every show: pull the network cable of the main computer while something plays.
+
+### Hardware Test
+
+**Help ▸ Hardware Test** measures the show that is playing, for 1 minute up to 24 hours, on this computer's outputs and on every display computer: frames shown, frames dropped, sync, and the graphics card's load and temperature. It says **Smooth**, **Small stutters** or **Not smooth** for each computer. It changes nothing in the show.
+
+**Save Report** writes a text file with the results and the computers' processor, memory, graphics card and displays. It has no names, addresses or content of the show, except the scenario names and the video sizes.
 
 ### System refresh rate
 
@@ -419,11 +502,16 @@ At the top of Screen Deck (60 Hz by default). Choosing a rate reads every displa
 
 - **Ports:** 47810 TCP on Production, 47812 TCP on each display computer, 47811 UDP for discovery, and for show control 47815 TCP (HTTP) and 47816 UDP (OSC) on Production, plus 6454 UDP when the timecode comes from Art-Net.
 - Production only answers computers on the local network (private address ranges, or the same subnet as one of its network ports, such as a 2.x.x.x show network).
-- **Show network password:** on a display computer, **File ▸ Show Network Password** sets one. A Production then has to type it once to add that display computer, and a wrong one is refused. The Production it's already added to stays connected. Without a password, use StageWall on your show network, not a public one.
+- **Who may command a display computer:** only the Production that it is added to. Every command, update and remote control is signed with that Production's own key, so another computer can't copy it. This needs 1.4.1 on both; until a display computer is updated, keep it on a private, wired show network.
+- **Show network password:** on a display computer, **File ▸ Show Network Password** sets one. A Production then has to type it once to add that display computer, and a wrong one is refused. The Production it's already added to stays connected. Set one on every show with other people on the network: **without a password, any StageWall Production on the network can add a display computer that is free or whose Production is off.** One that is in use can't be taken.
+- After the update to 1.4.1, a display computer with a password asks for it once more: press **Password…** on its card in Screen Deck.
+- Show and media travel without encryption. Use a network of your own, not a public one.
 
 ### Show control (OSC, HTTP, MIDI)
 
-Other systems can run the show: Stream Deck with Companion, QLab, a lighting desk, or a script. **File ▸ Show Control** in Production lists the commands and this computer's address. Only computers on the local network are answered.
+Other systems can run the show: Stream Deck with Companion, QLab, a lighting desk, or a script. **File ▸ Show Control** in Production lists the commands and this computer's address. Only computers on the local network are answered, and web pages from elsewhere are refused.
+
+Over HTTP, volume and brightness are always 0–100 (`/volume/1` is 1%). Over OSC they are 0–1.
 
 | | HTTP (port 47815) | OSC (UDP port 47816) |
 |---|---|---|
@@ -484,7 +572,7 @@ The scenario that starts by itself when the playing one ends is marked **NEXT** 
 - In **Settings ▸ System ▸ Display ▸ Graphics**, add StageWall Production and StageWall Display and choose **High performance**.
 - On an ASUS ROG laptop, set **GPU Mode** in Armoury Crate to **Standard** or **Ultimate**, not Eco, and run on the charger: on battery, Windows slows the graphics card down.
 - Update the graphics driver.
-- **Help ▸ Check for Updates** looks for a newer release on GitHub, downloads the installer for your computer, checks it, saves your project and opens the installer (Production also looks by itself a minute after it starts). Then update the display computers with **Update StageWall Display**.
+- Install the newest StageWall (see [Updates](#updates)).
 - **Help ▸ Graphics Info** shows which graphics chip StageWall uses. If it's drawing without the graphics card, StageWall shows a warning at the top of the window.
 
 **Files can't be dragged onto a screen (Windows)**
@@ -501,6 +589,14 @@ Use **Open Anyway** (macOS 15 and later) or right-click ▸ **Open** (macOS 13 t
 
 **Windows says "Windows protected your PC"**
 Click **More info** ▸ **Run anyway**.
+
+### Updates
+
+- **Help ▸ Check for Updates** looks for a newer release, downloads the installer for your computer and checks it. You then choose **Install Now**, **When I Close StageWall** or **Not Now**. Your project is saved first, and a copy of it is kept.
+- Production also looks by itself, a minute after it starts and every 6 hours. **Later** means that it doesn't ask about that version again. To switch it off, untick **Help ▸ Check for Updates Automatically**.
+- **Never during a show:** while something plays on an output, or the show is locked, StageWall doesn't look for, offer or install updates, for display computers either.
+- **Help ▸ Go Back to a Previous Version** lists earlier releases and installs the one you choose. Your projects stay. A show saved by the newer version opens in the earlier one, without what that version doesn't have; the show as the earlier version left it is in **File ▸ Restore a Previous Version**. Without internet, it lists the installers that are still in your Downloads folder. On a Mac, versions before 1.4.1 open as a disk image: drag StageWall Production onto Applications and choose **Replace**.
+- Then bring the display computers to the same build with **Update StageWall Display** in Screen Deck.
 
 ### Sending a crash report
 
