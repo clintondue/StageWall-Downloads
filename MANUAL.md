@@ -1,0 +1,510 @@
+# StageWall manual
+
+**Version 1.4.0 · for Mac (Apple silicon and Intel) and Windows**
+
+StageWall Production is a **Virtual Stage** and playback system for LED screens. You build your LED stage in 3D, put content on its screens, map the outputs, and play the show live on display computers across the network.
+
+It comes as two apps, each for **macOS and Windows**:
+
+| App | What it does |
+|---|---|
+| **StageWall Production** | Design the stage, edit scenarios and media, map outputs, and run the show. This is the control computer (the Director). |
+| **StageWall Display** | Runs on each computer that drives LED processors or projectors. It plays the outputs Production sends it, in sync. |
+
+Mac and Windows computers mix freely: a Mac Production can drive Windows display computers, and a Windows Production can drive Macs. Shows, projects and media are the same on both.
+
+There is also a web version, **StageWall Previz** ([clintondue/3D-LED-Visualizer-web](https://github.com/clintondue/3D-LED-Visualizer-web)), for designing in a browser. It opens and saves the same show files.
+
+## Contents
+
+- [Download](#download)
+- [System requirements](#system-requirements)
+- [Install](#install)
+  - [Mac](#mac)
+  - [Windows](#windows)
+  - [Which version am I running?](#which-version-am-i-running)
+- [Quick start](#quick-start)
+- [Using StageWall Production](#using-stagewall-production)
+  - [Projects](#projects)
+  - [Screens and media](#screens-and-media)
+  - [Media formats](#media-formats)
+  - [Showing an NDI source](#showing-an-ndi-source)
+  - [Slides (PDF, PowerPoint and Keynote)](#slides-pdf-powerpoint-and-keynote)
+  - [Scenarios](#scenarios)
+  - [Show Lock](#show-lock)
+  - [User role: Admin and Operator](#user-role-admin-and-operator)
+  - [Phone remote](#phone-remote)
+  - [NDI output](#ndi-output)
+  - [Wall Patch](#wall-patch)
+  - [Shows work in the web version too](#shows-work-in-the-web-version-too)
+- [Screen Deck](#screen-deck)
+  - [StageWall Display](#stagewall-display)
+  - [Controlling display computers from Production](#controlling-display-computers-from-production)
+  - [Prepare Show](#prepare-show)
+  - [How the show reaches display computers](#how-the-show-reaches-display-computers)
+  - [Health and safety nets](#health-and-safety-nets)
+  - [System refresh rate](#system-refresh-rate)
+  - [Network](#network)
+  - [Show control (OSC, HTTP, MIDI)](#show-control-osc-http-midi)
+- [Troubleshooting](#troubleshooting)
+  - [Sending a crash report](#sending-a-crash-report)
+
+---
+
+## Download
+
+| | Mac (macOS) | Windows |
+|---|---|---|
+| **StageWall Production** | `StageWall-Production-1.4.0-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Production Setup.exe` |
+| **StageWall Display** | `StageWall-Display-1.4.0-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Display Setup.exe` |
+
+- **Installers:** [StageWall-Downloads ▸ latest release](https://github.com/clintondue/StageWall-Downloads/releases/latest).
+
+**Which one to install:**
+- **On the control computer:** StageWall Production's installer (`Setup.exe` on Windows, `.pkg` on a Mac). It installs **both** StageWall Production and StageWall Display.
+- **On display computers:** StageWall Display's installer. It installs **only** StageWall Display.
+
+On a Mac, a `.dmg` holds just the one app it's named after, to drag to Applications. Pick **AppleSilicon** for an M1 or later Mac ( ▸ About This Mac shows *Chip: Apple M…*) and **Intel** for an Intel Mac.
+
+## System requirements
+
+| | Mac | Windows |
+|---|---|---|
+| System | macOS 13 Ventura or later | Windows 10 or 11, 64-bit |
+| Processor | Intel or Apple silicon (M1 and later) | 64-bit Intel or AMD |
+| Graphics | Any Mac that runs macOS 13 | A graphics card with up-to-date drivers; a dedicated (NVIDIA / AMD) card for large shows |
+
+Each Mac app comes as a native Apple silicon build and an Intel build. (The Intel build also runs on Apple silicon, through Rosetta 2, but the Apple silicon build is faster.)
+
+For a show network, a wired gigabit network is recommended for display computers: media is copied to them over it.
+
+---
+
+## Install
+
+### Mac
+
+1. Open the **.pkg** and follow the steps (Welcome ▸ Install ▸ Done), or open the **.dmg** and drag the app to **Applications**.
+2. The apps are not signed by a paid Apple developer account, so the first time macOS warns that it can't check who made them:
+   - **macOS 15 and later:** open **System Settings ▸ Privacy & Security**, scroll down, click **Open Anyway**, and confirm.
+   - **macOS 13 to 14:** right-click the file ▸ **Open** ▸ **Open**.
+3. When asked, allow the app to find devices on your **Local Network**. Display computers and Production need this to find each other.
+
+On a Mac used as a **display computer**, StageWall Display needs permission once for some features. It asks when they're first used:
+- **Screen Recording** and **Accessibility** (System Settings ▸ Privacy & Security) for Remote control. Relaunch the app after allowing.
+- Control of **System Events**, to restart or shut down the Mac from Production. Click **OK**.
+
+### Windows
+
+1. Run **StageWall Production Setup.exe** (installs Production and Display) or **StageWall Display Setup.exe** (installs only Display).
+2. The installers aren't code-signed, so Windows SmartScreen may say it protected your PC: click **More info** ▸ **Run anyway**.
+3. Choose the options and install. Each app installs into Program Files, with Start menu and desktop shortcuts. Setup also lets the app through **Windows Firewall** on private networks.
+   - **StageWall Display Setup** can also start it automatically when Windows starts, which is useful for unattended display computers. StageWall Production Setup leaves that off.
+4. If Windows asks whether to allow the app on networks, allow **Private networks**.
+
+Your show network should be set to **Private** in Windows (Settings ▸ Network & internet ▸ your connection ▸ Network profile type), or Windows Firewall may block it.
+
+### Which version am I running?
+
+- **In the app:** **Help ▸ About** shows the version, the **build code** and when it was built. On a Mac, it is also under the app menu ▸ **About**.
+- **Windows:** Settings ▸ Apps ▸ Installed apps ▸ StageWall Production / StageWall Display.
+
+The build code comes from the app's own code, so StageWall Production and StageWall Display made from the same code show the same build code, on Mac and on Windows.
+
+---
+
+## Quick start
+
+**On one computer:** install StageWall Production, open it, and start building. Add LED screens, load media onto them, and press **Go** to play a scenario.
+
+**With display computers:**
+1. Install **StageWall Display** on every display computer. The Production computer already has it, for outputs on its own monitors.
+2. Open StageWall Display. It goes full screen, black with the StageWall logo, and its status line shows whether it's connected.
+3. In StageWall Production, open **Screen Deck** (top bar). Every StageWall Display on the network is listed; click **Add**. It gets a display number (Display 1, 2, 3…), shown on its screen.
+4. Open **Wall Patch**, select an output screen, and under **Device** pick a display of a display computer.
+5. Press **Go**. The show, its media and every change reach the display computers by themselves.
+
+---
+
+## Using StageWall Production
+
+On Windows, use **Ctrl** where this guide says Cmd.
+
+### Projects
+
+Every show lives in its own project folder in **Documents/StageWall**:
+
+```
+Documents/StageWall/Gala Night/
+  Gala Night.json   the show
+  video/            videos and pictures
+  audio/            audio
+  obj/              3D models
+  pdf/              PDF files, each with its pages in a folder beside it
+  ppt/              PowerPoint files, the same way
+  keynote/          Keynote files, the same way
+  original/         the files that were converted (see Media formats)
+```
+
+- **New** asks for the project name and creates its folder. A name that's already used is refused.
+- Media you load is **copied** into the project's folders; your original files stay where they are.
+- The show saves itself a moment after every change. **Save** (Cmd/Ctrl+S) saves it right away.
+- **Open** a show from anywhere (.zip or .json): Production makes a project folder for it and copies its media in. Opening a project's own .json opens it in place.
+- Production reopens the project you last worked on when it starts.
+- **File ▸ Show Project Folder** opens the current project's folder.
+- **Version history:** while you work, Production keeps a version of the show every 5 minutes (the last 20) in the project's `history` folder. **File ▸ Restore a Previous Version** lists them; restoring one keeps the show you leave in the list too.
+- **File ▸ Media Library** lists every media file of the show: its size, picture size and length, where it's used, and **Show in Folder**. Files that went missing from the project folder are listed with **Find…**, which puts the file you pick back everywhere it was used. Videos larger than 4096 px are flagged (see below).
+- **File ▸ Clear Unused Media** (also a button in the Media Library) lists the files in the project folder that no scenario uses, and moves them to the Trash or Recycle Bin. The `original` folder is left alone. Undo and previous versions of the show can't bring back media that was cleared.
+
+### Screens and media
+
+- **Load media in the 3D view:** double-click a screen and choose **Load media…** (or **Add media as a layer…**), or drag a file from your computer onto the screen. The view shows which screen it will load on; dropped beside the screens, it goes to the selected one.
+- Load media per screen: select a screen and use **Load media for this screen** in the inspector, or drop an image or video onto the 3D view. Drop an OBJ file to import a 3D model. A screen left on **Default** shows the show's default content.
+- **Screens are shared by all scenarios.** Adding, duplicating, deleting or renaming a screen, changing its size (panels, panel size, pixel pitch, curve), or moving or turning it applies to every scenario. Each scenario keeps its own content and media for each screen.
+- **Curved screens:** a screen's **Curve** can be a **Single curve** (one angle across the whole screen) or **Multiple points**. With multiple points, the screen is split into sections, each with its own number of panels and its own angle. Positive angles wrap toward the audience, negative away.
+- **Layers and crawl text:** each screen can stack layers on top of its content (Inspector ▸ Layers ▸ **+ Add layer**). A layer can be media, a test pattern, colour bars, a hue sweep, rings, a text crawl or black, each with its own fit. A layer can be shown or hidden and moved up or down. Layers appear as their own timeline rows and reach the 3D view, the outputs and the display computers.
+- **Layer names:** type a name in the box at the top of a layer. The timeline shows it. An empty box goes back to Layer 2, Layer 3 and so on.
+- **Layer size and position:** every layer has its own **X**, **Y**, **Width** and **Height** in the screen's pixels, measured from the screen's top left corner. **Fill screen** covers the whole screen again, **Centre** puts the layer in the middle. What hangs over the edge of the screen is cut off. **Delete layer** removes the layer; Undo brings it back with its media.
+- **Layer opacity and blend:** every layer has an **Opacity** slider (double-click it for 100%) and a **Blend** menu: Normal, Add, Screen, Multiply, Overlay, Lighten, Darken, Soft light and Difference. The outputs follow while you drag.
+- **When a layer shows:** drag the ends of a layer on the timeline to set its start and end, or drag it by its middle to move it. The exact times are under **Start, end and fades** in the inspector. A video in a layer starts when its layer starts.
+- **Layer fades:** set **Fade in** and **Fade out** in seconds for each layer. The timeline shows them as slopes.
+- **Keyframes:** move a layer, or change its size, opacity or rotation over time. Put the playhead at a moment, press **Add at playhead** under **Keyframes**, move the playhead and change the values: that adds the next keyframe. The diamonds on the timeline are the keyframes; drag them to change their time. The movement to the next keyframe can be **Smooth**, at a **Steady speed**, or a **Jump**.
+- **Rotation, crop and mask:** turn a layer round its middle, cut its edges off in percent, or give it a shape: rectangle, rounded corners, ellipse, diamond or triangle, with a soft edge and inverted if you like. With **Another layer** as mask, a layer shows only where that other layer has a picture, such as a PNG with see-through parts.
+- **Properties in a pop-up window:** double-click a screen's or a layer's name on the timeline. For a layer the window shows only that layer. Drag it by its title; Esc or ✕ closes it.
+- **Live input:** a screen's content can be **Live input (camera, capture card, NDI®)**. Each computer that shows it uses its own input of that name, so a display computer shows the capture card plugged into it, and Production shows its own for the preview. On a Mac, allow camera access the first time.
+- **Media formats:** the show runs on HAP video, WAV audio and PNG pictures. Anything else you add is converted by itself. See [Media formats](#media-formats).
+- **NDI sources** on the network can be a Live input too, received by StageWall itself. See [Showing an NDI source](#showing-an-ndi-source).
+- **Number boxes take calculations:** for example `18*0.5`, `3840/128` or `(6+4)*2` (`x`, `×` and `÷` work too). Press **Enter** or leave the box to apply it. **↑ / ↓** step the value, and Shift makes the steps 10× larger.
+
+### Media formats
+
+StageWall Production plays three kinds of media, and converts everything else to them when you add it:
+
+| You add | It becomes |
+|---|---|
+| Video: MP4, MOV (H.264, HEVC, ProRes, DNxHD…), MKV, WebM, AVI, MXF, MPEG, MTS, WMV, animated GIF | **HAP** (.mov), or **HAP Alpha** if it has transparency |
+| Audio: MP3, M4A, AAC, FLAC, OGG, AIFF, WMA, or a video file | **WAV** (24-bit if the source is, otherwise 16-bit) |
+| Pictures: JPEG, WebP, GIF, BMP, SVG, TIFF, TGA, PSD | **PNG** |
+| HAP Q and HAP Q Alpha | **HAP** and **HAP Alpha** |
+| HAP and HAP Alpha (.mov), WAV and PNG | Used as they are |
+
+- **You can keep working.** Conversion runs in the background, one file at a time, with its progress at the bottom of the window and a **Cancel** button. Production previews the original meanwhile, if it can play it, and swaps in the converted file at the same moment of the show. With no show playing on this computer it uses the whole processor, below other programs. Its HAP encoder is StageWall's own, more than twice as fast as FFmpeg's.
+- **Display computers only get the converted file**, so a new video appears on the outputs once it's ready. Convert before the show, not during it.
+- **Projects from before** are converted when you open them. Display computers keep playing the old files until the new ones are ready.
+- **Size and frame rate** stay the same. Nothing is scaled. The largest video is 16384 px on a side.
+- **Originals** are kept in the project's **original** folder, because browsers can't play HAP: **Export for StageWall Previz** sends the original videos. If you don't use Previz, you can delete that folder to save space.
+- **If a file can't be converted**, Production says why. **File ▸ Media Library** shows it as *not converted*, with a **Convert** button to try again.
+
+A show playing on the same computer comes before converting. The converter then uses only the processor time nothing else needs, and waits a few seconds when frames are dropped (the bar says **waiting for the show**), so it takes longer. For the smoothest show, convert your media beforehand or run StageWall Display on its own computer.
+
+**A video's sound.** HAP carries no sound, so a video's own sound is saved as a WAV and gets its own **♪ Audio** row under that video on the timeline (layers too).
+- It plays, pauses, loops and seeks with its video, on Production and on the display computers that show the video.
+- **Mute** on its row silences just that video, and is saved with the show. A display computer's **Audio on / off** and **Volume** apply to it as well.
+- **Download video audio as WAV** in the screen's inspector saves it as a file.
+- The scenario's own audio track is separate. You can also choose a video file for it: only its sound is used.
+
+**Disk and network.** HAP files are much larger than H.264, because they are made to play smoothly instead of being small. HAP needs up to about this much (HAP Alpha up to twice as much); simple content needs less:
+
+| Video | At 25 fps | One minute |
+|---|---|---|
+| 1920 × 1080 | 26 MB/s | 1.6 GB |
+| 3840 × 2160 | 104 MB/s | 6.2 GB |
+
+Keep projects and display computers on an SSD, NVMe for 4K and larger, and use a wired network: 1 Gb/s copies about 6 GB a minute, 10 Gb/s about ten times that.
+
+Good to know:
+- WebM transparency is lost: use ProRes 4444 or HAP Alpha.
+- HDR video isn't tone-mapped, so convert it to SDR first.
+- HEIC photos aren't supported: save them as JPEG or PNG.
+
+The converter is a separate program, [ffmpeg](https://ffmpeg.org) (LGPL 2.1), included in StageWall Production. Its licence is next to it in the app's `bin` folder.
+
+### Showing an NDI source
+
+StageWall receives NDI itself. It uses the NDI software already on the computer, so install the free [NDI Tools](https://ndi.video/tools/) once **on every computer that shows the source**: each display computer, and Production to see it in the preview. No NDI program has to run.
+
+1. Select the screen and set its content to **Live input (camera, capture card, NDI)**.
+2. Under **Input**, choose the source from **NDI sources on the network**.
+
+Good to know:
+- Every display computer receives the source directly from the network, not through Production, and goes on when Production closes.
+- Sources that keep transparency (a lower third, for example) show what is behind the screen's content.
+- The sources of all scenarios are connected ahead of time, up to four per display computer, so they are there at Go.
+- If a source stops, its last picture stays on the screen, and it comes back by itself. **Prepare Show** says which sources send nothing.
+- The picture comes without sound. Send the sound to your mixer directly.
+- NDI is live: display computers don't show it frame-locked to each other. For content that must match across screens, play files.
+- One full-HD source at 60 fps needs roughly 150 Mbit/s, 4K about 250 to 400. Use a wired 1 Gb/s network or faster.
+- The source must be in the same network (or set up in NDI Access Manager). On a Mac, allow **Local Network** when macOS asks.
+
+NDI® is a registered trademark of Vizrt NDI AB. More about NDI: [ndi.video](https://ndi.video/).
+
+### Slides (PDF, PowerPoint and Keynote)
+
+Add a **PDF**, **PowerPoint** or **Keynote** file (.pdf, .pptx, .ppt, .ppsx, .pps, .odp, .key) like any other media: drag it onto a screen in the 3D view, double-click the screen, or use **Load media** in the inspector. It becomes one layer on top of the screen's content.
+
+Change slides with **← →**, **Page Up / Page Down** (most presenter clickers), the **‹ 3 / 24 ›** buttons by the play button, the layer's own buttons in the inspector, or show control. While slides are on the outputs, **Shift + ← →** moves the timeline.
+
+**PowerPoint files play inside StageWall. PowerPoint doesn't have to be installed.** StageWall has its own presentation player (LibreOffice's slide engine), without a window of its own. Every display computer plays the file itself, and all of them stay on the same step.
+
+- **→ goes to the next click**, as in PowerPoint: slide transitions, shapes and bullets that come and go one by one, and slides with timings.
+- **It shows at once on Go.** Every computer opens the presentations of the coming scenarios ahead of time and keeps them waiting at slide 1. How many depends on its memory: about 2 with 8 GB, 5 with 16 GB, 8 with 32 GB. The layer says **Ready** in the inspector.
+- **Videos and sounds** in the slides are played by StageWall, from the display computers, with their volume control. A video starts when its slide has come in, or at its click. Use MP4 (H.264), MP3 or WAV; other kinds don't play.
+- **Not everything looks the same as in PowerPoint.** Fly In, Zoom and similar effects become a fade, 3D transitions and Morph become a simple one, and emphasis effects (spin, pulse) are left out. Install the presentation's fonts on every display computer. Go through each file once before the show.
+- **When it must be exactly PowerPoint:** set **Play with** on the layer to **PowerPoint**. The real program then plays the file on every display computer that has it, and sends its live picture to those that don't. Its sound comes straight from that computer, not through StageWall's volume; if main and backup both run it, open only one at the mixer. PowerPoint must be activated, and on a Mac StageWall needs **Screen Recording** and **Automation** in System Settings ▸ Privacy & Security.
+
+**Keynote files play inside StageWall too, on Windows and Mac. Keynote doesn't have to be installed.** The .key file stays a Keynote file: it is kept in the project's `keynote` folder, sent to the display computers as it is, and opened there by StageWall itself.
+
+- Backgrounds, text and bullets, shapes, pictures, tables, charts, videos and sounds, builds (also bullet by bullet) and transitions are taken over. It works with files from Keynote 2013 and later.
+- **Not everything looks the same as in Keynote.** Magic Move, 3D transitions and most moving builds become a fade, action builds other than Move are left out, 3D charts and moving backgrounds stand flat or still. The layer says in the inspector what is different in your file.
+- **Fonts:** Mac fonts such as Helvetica Neue and SF Pro aren't on Windows; StageWall takes the nearest one and names the missing fonts in the inspector. Install the fonts on every display computer, or use one that all of them have.
+- **When it must be exactly Keynote:** set **Play with** on the layer to **Keynote**. A Mac on the show network with Keynote and StageWall Display then plays the file and sends its live picture to the others.
+- A Keynote file that is a folder: save it as a single file first (**File ▸ Advanced ▸ Change File Type**).
+
+- **Go** starts a scenario's slides at the first one.
+- **PDF files** need no other program. Pages fade into each other: set **Fade between pages (seconds)** on the layer (0.5 to start with, 0 = at once). Their pages are saved as pictures beside the file, all displays get all of them, and pages can change by themselves every few seconds.
+- The files are kept in the project's `pdf`, `ppt` and `keynote` folders.
+- An export for StageWall Previz has a PDF's current page as a picture. PowerPoint layers are left out.
+
+### Scenarios
+
+- **Change the order:** drag a scenario by its name to another place in the list, or press Alt + ↑ / ↓ on it. What plays goes on. The scenario's number, for keys 1–9 and show control (`/go/2`), follows its place.
+- **Go** (or a scenario's number key, 1–9) plays a scenario from its start on everything: the outputs, the display computers and Production's own view. The playing scenario shows as a solid blue row with ▶.
+- **Clicking another scenario's name** opens it for editing while the show keeps running. Production's view and timeline show the scenario you clicked, while the outputs and display computers keep playing the one you pressed Go on. Your edits reach the outputs when you press Go on that scenario.
+- **Add** makes a new scenario that starts black: the same screens in the same places, with no media or audio yet.
+- **Add** while the show plays works the same way: the new scenario opens for editing, and the playing one keeps running without a blank frame.
+- While you edit, the **play button** pauses and resumes the playing scenario, and **Go** on another scenario puts that one on the outputs; you keep editing. Clicking the playing scenario's name brings you back to it.
+
+### Show Lock
+
+Press **Show Lock** at the top (or Cmd/Ctrl+Shift+L) before a show, so nothing is edited by mistake.
+
+- **Blocked:** everything that changes the show or its setup: screens, layers, scenarios, the timeline, Wall Patch, Undo, opening or starting a project, and removing, restarting or shutting down a display computer.
+- **Still works:** Go, play and pause, keys 1–9 and space, slides, volumes and mute, show control and timecode, Remote control, and Save.
+- You can still click a scenario's name to look at it. Press **Locked** to unlock; it asks first, or for the PIN when the role is Operator. The lock stays on when Production is closed and opened again.
+
+### User role: Admin and Operator
+
+Production starts as **Admin**, who can do everything. For a show run by somebody else, choose **File ▸ User Role…**, set a PIN of 4 to 8 digits and change to **Operator**. The show is then locked, also after a restart, and only the PIN unlocks it or changes the role back to Admin. After 5 wrong tries it waits 30 seconds.
+
+The PIN protects against mistakes, not against somebody with full access to the computer. There is also a master PIN, which works wherever the PIN is asked.
+
+**Forgot the PIN?** When you set a PIN, Production shows a **recovery code** once: write it down and keep it away from the operator. Press **Forgot PIN?** where the PIN is asked and type the code. That removes the PIN, makes you Admin again and lets you set a new one; the show isn't touched. As Admin, **New recovery code** replaces a lost code.
+
+Without the code, close Production and start it once with `--reset-pin`:
+
+- **Windows:** right-click the StageWall Production shortcut ▸ Properties, add a space and `--reset-pin` at the end of Target after the quote, open it once, then remove it again.
+- **Mac:** `open -a "StageWall Production" --args --reset-pin` in Terminal.
+
+### Phone remote
+
+**File ▸ Phone Remote…** shows a QR code. Scan it with a phone or tablet on the same network and you get Go for every scenario, play and pause, previous and next, blackout, volume, and slides. Only devices with that address can use it. **New address** shuts out the ones that have the old one.
+
+### NDI output
+
+**File ▸ NDI Output…** sends the composition, or one LED screen, to other programs on the network as an NDI source: up to 4 of them, up to 3840 pixels wide and 60 pictures a second. It is sent by the Production computer, which needs the free NDI Tools or NDI Runtime from [ndi.video](https://ndi.video), and Production has to stay open. The picture only, without sound.
+
+### Wall Patch
+
+Click **Wall Patch** in the top bar to open it in its own window. The **3D stage shows the Composition**: each LED screen shows its own real-size area of it. The **outputs** are what goes to your devices.
+
+- **Screens (outputs):** add as many as you need with **+ Screen**. Each one has:
+  - its own resolution;
+  - a **Device**: *Disabled*, or a display of a display computer;
+  - colour controls;
+  - **Identify**, which shows the screen's name on its output.
+- **Slices:** add slices with **+ Slice**. You can rename (double-click), duplicate, reorder, enable or delete them.
+  - **Composition** tab: every LED screen at its real pixel size, arranged as the stage is seen from the front, without overlaps. The composition sizes itself to fit; type a size to set it yourself, and **Fit to screens** goes back to auto. A slice made for an LED screen covers exactly that screen's pixels and follows it, and **Snap to LED screen** puts it back.
+  - The switch at the top of the Composition tab says what dragging moves. With **LED screens** on, you drag screens around the composition; **Auto-arrange screens** puts them back. With **Slices** on, you move and resize slices.
+  - **Output Transformation** tab: where each slice goes on its output. You can move, scale, rotate or flip it, or use *Edit points* for a corner-pin warp. Slices snap to the screen's edges and to each other.
+  - **Mask** (rectangle, ellipse or your own points), **soft edge** on each side, and **colour** controls for each slice.
+- **Keys** (click the canvas first): arrows nudge by 1 px, Shift+arrows by 10 px. Cmd/Ctrl+D duplicates, Delete removes, Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z undo and redo.
+- **Presets:** save the whole output setup by name and load it later.
+- **File ▸ Export Pixel Maps** saves a picture of each output at its resolution, showing every slice with its size, position and the part of the composition it shows, plus **Slices.csv** with every slice's numbers: what you need to set up LED processors.
+- **Full resolution:** display computers draw each output at its real pixel size, up to 16384 px, and draw only the part of the composition their outputs use, at exactly the detail they show. A very wide composition no longer loses sharpness.
+
+### Shows work in the web version too
+
+- **From Production to StageWall Previz:** **File ▸ Export for StageWall Previz…** (Cmd/Ctrl+Shift+E) saves one **.zip** with the show and all its media. Open it in Previz with **Open** and everything is there, media included. A project's own .json also opens in Previz, but without its media: a .json never contains media files.
+- **From StageWall Previz to Production:** save in Previz (a show with media saves as a .zip) and **Open** it in Production. Production makes a project folder for it and copies the media in.
+- Screens, scenarios, media, models, timeline and audio come through both ways. The web version has no Wall Patch, but it keeps the mapping in the file. Previz shows layers as Production does, with their opacity, blending, size, position, rotation, crop, mask, times, fades and keyframes. Extra audio tracks and audio channels are kept in the file, but Previz doesn't play them.
+
+---
+
+## Screen Deck
+
+### StageWall Display
+
+StageWall Display fills its main screen: black, with the StageWall logo and its **display number**. It also shows each screen's resolution, refresh rate and colour depth. On a scaled (Retina or high-DPI) screen it shows the scaled size and the real pixel count, and outputs use the real pixels. Press Esc to leave full screen.
+
+- It sits in the **system tray** (Windows) or the **menu bar** (Mac). The icon's menu shows or hides its screen and quits it, and double-clicking the icon shows or hides the screen.
+- **File ▸ Minimize** (Cmd/Ctrl+M), the window's minimize button and the tray's **Hide** put its screen out of the way without stopping it. The window moves beyond every monitor and keeps drawing, so its outputs keep every video frame. To bring it back, click its taskbar icon, use the tray menu, or open StageWall Display again.
+- If it doesn't appear in Production's list (some networks block discovery), type the Director's IP address on its status screen.
+
+### Controlling display computers from Production
+
+In **Screen Deck** (top bar), each added display computer has a card showing:
+- its displays (resolution, refresh rate, colour depth) and which output each one shows;
+- whether the show is loaded, and how closely it's in sync;
+- its **storage**: free space, how much StageWall's media takes, and how much the current show doesn't use;
+- its **graphics card**: name, temperature and load, read every 5 seconds. Production's own card is shown at the top of the panel.
+
+What a computer can report about its graphics card:
+
+| | Load | Temperature |
+|---|---|---|
+| Windows, NVIDIA card | Yes | Yes |
+| Windows, AMD or Intel card | Yes | No |
+| Mac | Yes | No: macOS doesn't give it to apps |
+
+From its card you can:
+- **Identify** it: show the computer's name on its outputs.
+- Switch **Audio on / Audio off** and set its **Volume**. Each display computer plays the show's audio, and the sound of the videos it shows, from its own sound output, in sync. The timeline's volume only changes the sound on the Production computer. **When StageWall Display runs on the same computer as Production, the sound comes from StageWall Display**, so it goes on when Production is closed; Production is silent meanwhile, and plays the sound itself again if that display stops or its audio is off. There, the timeline's volume and mute control the display's sound too.
+- **Sound output:** choose which sound output of that computer the show plays on, such as an audio interface or an HDMI display. **None** keeps that computer silent. **Sound output of this computer** at the top is for Production itself, and **File ▸ Sound Output…** shows all computers together. If the chosen output is unplugged, the sound goes to the computer's default output, and back when it returns.
+- **Audio channels:** with an audio interface of more than 2 channels, press **Audio channels** above the timeline to send each track to its own outputs: a pair such as 3–4, one channel (mono), or the file's own channels one to one. There you can also **add more audio tracks** to a scenario, for example music on 1–2 and a click on 3. A computer with fewer channels plays the track on 1–2.
+- **Audio delay:** a time in milliseconds for each computer, to match the picture when LED processors show it later. One frame at 50 Hz is 20 ms.
+- **Spare display computer:** press **Use as spare** on a display computer without outputs. It downloads all media of the show and waits. When a display computer that shows something disappears from the network, the spare opens its outputs after about 3 to 7 seconds, at the show's own time. Connect the spare's outputs to the backup inputs of your LED processors, and use a computer with at least as many outputs. Production has to be running. When the other computer is back, press **Give them back**.
+- Use **Remote control**: see its screens as live video (up to 30 pictures a second) and use its mouse and keyboard. On a Windows display computer, ⌘ is sent as Ctrl.
+- **Relaunch app**, **Restart computer** or **Shut down** it.
+- **Clear unused media**: delete media files the current show doesn't use.
+- **Update StageWall Display**, shown when the display computer runs a different build than Production. It downloads Production's build over the network (every file checked), restarts on it (its outputs are dark for a few seconds) and rejoins the show. The update is kept in StageWall Display's own data folder until you install a new StageWall Display by hand. A StageWall Display installed before build codes were added doesn't report its build and can't be updated this way; install the new one by hand once.
+
+Only the Production a display computer is added to can control or update it. **Remove** lets a display computer go.
+
+### Prepare Show
+
+**File ▸ Prepare Show** gets everything ready and tells you when it is:
+
+1. It converts the media that still needs it. Files whose conversion was cancelled or failed are tried once more.
+2. It sends every display computer the media its outputs need. Each one looks on its disk again, fetches what is missing and opens every file.
+3. It checks that each output is open on a connected display, the refresh rates, StageWall Display's build, free space, the graphics card's temperature and the NDI sources.
+
+The window says **Ready for the show**, or lists what to fix with a button that takes you there. You can keep working, and nothing it does stops a show that is playing. Opening every file can't tell you how the content looks: play each scenario once as well.
+
+### How the show reaches display computers
+
+- Everything is sent automatically: the show, every edit, Go, play and pause, seeking and the clock.
+- Each display computer downloads only the media its own outputs need. Files are identified by their content (SHA-256), checked after download and kept on its disk, so nothing downloads twice, even after a restart. They only receive HAP, WAV and PNG files, plus 3D models.
+- **One copy on a shared computer:** when StageWall Display runs on the Production computer, it uses the project's own media files instead of copying them. If the project is on the same drive as the Display's storage, the files keep playing there even if you delete the project. On another drive, that drive has to stay connected.
+- **New media is sent as soon as it is converted,** also while a show plays. A bar at the bottom of Production's window shows the percentage and the time left, first while the file is prepared (read once for its fingerprint), then while it is sent.
+- **Preparing:** Production reads each media file once to give it its fingerprint, and remembers it. Opening the same project again reads only files that are new or changed.
+- **A scenario plays as soon as its own files are ready.** The others are prepared and sent meanwhile. Press Go on one that isn't ready, and its files are prepared and sent next.
+- **Go before the media is there:** a display computer keeps the picture it is showing, and changes to the scenario by itself as soon as its media has arrived, at the right point in time. Production says so.
+- When the show changes (a new scenario or a setting), display computers keep playing the videos they already have; only new media is loaded.
+- **If Production closes or is minimized,** display computers keep playing on their own clock: the scenario loops or moves to the next one as set, and videos are held to that clock, so a main and a backup display computer stay together. When Production opens again with the same project, it first loads its own media. It then lines up on the exact frame the display computers are playing and takes charge without a jump. Clicking around while it starts doesn't interrupt this; pressing play, pause or Go puts you in charge right away.
+- **StageWall Display on the Production computer** is added by itself and drives that computer's own monitors like any display computer. Production doesn't start it unless you switch on **File ▸ Start StageWall Display with Production**.
+- **Smooth sync:** a display computer that drifts from Production's clock catches up by playing up to 8% faster or slower, which you can't see, instead of jumping. Only when you seek, press Go, or it is more than a second off does it jump to the right frame.
+- **Outputs in step:** when a display computer has several outputs, all outputs are drawn together and change picture together; every output shows a frame before the next one is drawn, and the next one is only drawn between two refreshes, so its outputs carry the same frame. Set the displays to the same refresh rate: the slowest one sets the pace. For seams that are exact to the refresh, lock the displays together as well (NVIDIA Mosaic, or a sync card).
+- **Preloading:** the videos of the scenarios that aren't playing wait, paused, on their first frame, so Go starts them at once with no black or frozen frame.
+- **Straight to the outputs:** when the outputs of a display computer show only HAP video (and black), the video goes from the file to each output in one step. As soon as there is a layer, a mask, a soft edge, a corner pin, a colour change or a fade, that computer draws the usual way and changes back by itself; the picture is the same. If the usual way drops fewer frames on a computer, it stays with that.
+- **Only the part you see:** a display computer prepares only the parts of a HAP video that its own outputs show. The file is still stored and read as a whole.
+- **Read ahead:** HAP is read half a second ahead in the background, so a disk that is busy for a moment doesn't stop the picture.
+- **One clip on several screens** is read and unpacked once for all of them.
+- **Only what changed is drawn:** a small logo that moves over a picture redraws only its own place.
+- **Virtual Stage:** the 3D view is drawn only when something in it changes. While you move the view it is drawn coarser and at most 30 times a second, and it is sharp again as soon as it rests. While a display computer is connected it also uses a lower resolution. What the display computers show doesn't change.
+- **The 3D preview pauses by itself** when StageWall Display runs on the same computer and drops frames. Production says so, and tries again after 30 seconds. Moving the view still shows the stage of that moment.
+
+### Health and safety nets
+
+- **Health:** each display computer's card shows its frame rate and dropped video frames next to its sync. Production warns as soon as a display computer drops off the network, falls more than half a second out of sync, plays below 24 frames a second, drops many frames, or its graphics card reaches 85 °C. The card is marked red, and the **Screen Deck** button shows ⚠ with the count.
+- **Watchdog:** if StageWall Display's page crashes, or stops responding for 8 seconds, it restarts by itself and rejoins the show.
+- **Crash logs:** both apps keep a log of crashes and errors on the computer. After a crash, Production offers to save a report; a display computer only writes its log, so nothing appears on stage. See [Sending a crash report](#sending-a-crash-report).
+- **Start at Login:** StageWall Display's File menu can start it when you log in (Mac and Windows), for unattended display computers.
+- **Backup Production:** a second Production can stand by for the main one. Open the same project on it (copy the project folder), and in its **Screen Deck** panel set **Backup for** to the main Production. It watches the main one every second and learns its display computers. If the main one stops answering for 3 seconds, the backup adds those display computers and takes over at the exact frame they're playing, without a jump. It then stays in charge until you choose otherwise.
+
+### System refresh rate
+
+At the top of Screen Deck (60 Hz by default). Choosing a rate reads every display's refresh rate, on Production and on every display computer, and lists any that differ. **Check displays** opens the list at any time. Tick the displays to change and press **Change**; on Windows this uses the display settings, on a Mac its display modes. Each row shows the new rate, or the reason the system gave if it didn't change. The change stays after a restart.
+
+### Network
+
+- **Ports:** 47810 TCP on Production, 47812 TCP on each display computer, 47811 UDP for discovery, and for show control 47815 TCP (HTTP) and 47816 UDP (OSC) on Production, plus 6454 UDP when the timecode comes from Art-Net.
+- Production only answers computers on the local network (private address ranges, or the same subnet as one of its network ports, such as a 2.x.x.x show network).
+- **Show network password:** on a display computer, **File ▸ Show Network Password** sets one. A Production then has to type it once to add that display computer, and a wrong one is refused. The Production it's already added to stays connected. Without a password, use StageWall on your show network, not a public one.
+
+### Show control (OSC, HTTP, MIDI)
+
+Other systems can run the show: Stream Deck with Companion, QLab, a lighting desk, or a script. **File ▸ Show Control** in Production lists the commands and this computer's address. Only computers on the local network are answered.
+
+| | HTTP (port 47815) | OSC (UDP port 47816) |
+|---|---|---|
+| Go scenario 3 (or by name) | `/go/3`, `/go/Intro` | `/stagewall/go 3` |
+| Next / previous scenario | `/next`, `/prev` | `/stagewall/next`, `/stagewall/prev` |
+| Play, pause, toggle | `/play`, `/pause`, `/toggle` | `/stagewall/play`, `/stagewall/pause`, `/stagewall/toggle` |
+| Slides: next, previous, first, last, or a page | `/slides/next`, `/slides/prev`, `/slides/first`, `/slides/last`, `/slides/5` | `/stagewall/slides/next`, `/stagewall/slides/prev`, `/stagewall/slides 5` |
+| Production's volume | `/volume/80` | `/stagewall/volume 0.8` |
+| A display computer's volume | `/display/2/volume/60` | `/stagewall/display/2/volume 0.6` |
+| A display computer's audio on / off | `/display/2/audio/on`, `/display/2/audio/off`, `/display/2/audio/toggle` | `/stagewall/display/2/audio 1` (or `0`), or for a button `/stagewall/display/2/audio/on`, `…/audio/off`, `…/audio/toggle` |
+| Blackout on / off (optional fade in seconds) | `/blackout/on`, `/blackout/off`, `/blackout/toggle`, `/blackout/on/2.5` | `/stagewall/blackout 1` (or `0`), `/stagewall/blackout 1 2.5`; for a button `/stagewall/blackout/on`, `…/off`, `…/toggle` |
+| Master brightness of every output (optional fade) | `/master/60`, `/master/60/2` | `/stagewall/master 0.6`, `/stagewall/master 0.6 2` |
+| What's playing, blackout, master, and each display computer's audio and volume (JSON) | `/status` | |
+
+Show control and MIDI timecode also work while Production is **minimized** or behind other windows. Minimized, Production normally lets the display computers play on their own clock; the first play, pause, Go or moving timecode takes the clock back from where the displays are, so nothing jumps, and the window stays minimized. On a Mac, Production keeps App Nap from slowing it down so commands and timecode are handled on time.
+
+**Blackout and master brightness** act on every output: Production's own and every display computer's. They fade over the time you send, or over **Blackout and master fade when no time is sent** in Show Control (0 s at first). Blackout off returns to the master level, not necessarily full. While the outputs are dimmed or black, a red bar at the top of Production says so; click it to bring them back to full. Production keeps the setting when it restarts, so a blacked-out show doesn't light up by surprise, and a display computer that restarts gets it again.
+
+The display number is the one Production gives a display computer when you add it (Display 2). Audio on / off does the same as that display's **Audio on / Audio off** button. Use `/stagewall/display/2/audio` with 1 or 0 from a control that holds its state (a toggle or a cue). Use the `…/audio/on`, `…/audio/off` and `…/audio/toggle` addresses from a button: they act on the press and ignore the release.
+
+**MIDI** (any MIDI input on the Production computer): **Program Change** 1 starts scenario 1, 2 starts scenario 2 and so on, and **Control Change 7** sets the volume.
+
+**Recommended app: Show Captain.** A show-control app for Windows and Mac, with a cue list, a timeline and a page of buttons and faders, all following one master clock. Add an OSC or HTTP command from the table above to a cue, a marker or a button, and send it to the Production computer's address. It can also send the MIDI and Art-Net timecode that StageWall follows.
+
+Download: **[github.com/vx-edgar/ShowCaptain](https://github.com/vx-edgar/ShowCaptain)**
+
+#### Timecode (LTC, MIDI and Art-Net)
+
+Production follows **MIDI timecode** (MTC), **Art-Net timecode** and **LTC** (timecode as sound, on any audio input), at 23.976, 24, 25, 29.97, 29.97 drop-frame and 30 frames per second.
+
+The **Timecode** button by the play button opens **Timecode routing**, where each scenario gets a start timecode:
+
+1. Choose where the timecode comes from (below).
+2. Type a start for each scenario (`01:00:00:00`, or just `01000000`), or press **Now** to use the timecode coming in. Leave a scenario empty to keep it off the timecode.
+3. Switch on **Follow timecode**.
+
+When the timecode reaches a start, that scenario goes to the outputs and display computers, at the exact place in it, also after a jump. **If the timecode stops or is lost, the show keeps playing** on its own clock, and follows again as soon as the timecode is back. A looping scenario repeats until the next start; one that plays once stops at its end. Pressing **Go** on another scenario overrides the timecode until it reaches the next start. The start times are saved in the project; the source and Follow are kept on this computer.
+
+Production sends the change to the next scenario a moment ahead of its timecode, and every display computer makes it at that moment by the shared clock. The LED processors and the wall need time too: to make up for that, set **Switch scenarios earlier by** in Show Control (0 to 400 ms).
+
+While **Follow timecode** is on, the **timecode reader** shows in the middle of the bottom bar: the incoming timecode in green, or in orange when it stops, and then the scenario's own time. With Follow off, it is hidden.
+
+| Source | How it comes in |
+|---|---|
+| **MIDI timecode** | Any MIDI input on the Production computer |
+| **Art-Net timecode** | UDP port 6454, from any computer on the show network, or this one (Show Captain sends it as broadcast). The port is only open while Art-Net is chosen |
+| **LTC** | Any audio input, left or right channel; the bar shows its level. On a Mac, allow the **Microphone** the first time: macOS counts every audio input as one |
+
+MIDI and Art-Net timecode send the same rate code for 30 and 29.97 non-drop, and for 24 and 23.976, so set **Timecode rate** in Show Control to what the sender runs at (the default is 24 / 25 / 30 fps, exact). StageWall times the incoming timecode, and after about 20 seconds Show Control warns if the choice looks wrong; it never changes the rate by itself. LTC measures its rate, so it needs no choice.
+
+The scenario that starts by itself when the playing one ends is marked **NEXT** in the scenario list.
+
+---
+
+## Troubleshooting
+
+**Playback is slow on a Windows laptop** (ASUS ROG and other laptops with two graphics chips)
+- In **Settings ▸ System ▸ Display ▸ Graphics**, add StageWall Production and StageWall Display and choose **High performance**.
+- On an ASUS ROG laptop, set **GPU Mode** in Armoury Crate to **Standard** or **Ultimate**, not Eco, and run on the charger: on battery, Windows slows the graphics card down.
+- Update the graphics driver.
+- **Help ▸ Check for Updates** looks for a newer release on GitHub, downloads the installer for your computer, checks it, saves your project and opens the installer (Production also looks by itself a minute after it starts). Then update the display computers with **Update StageWall Display**.
+- **Help ▸ Graphics Info** shows which graphics chip StageWall uses. If it's drawing without the graphics card, StageWall shows a warning at the top of the window.
+
+**Files can't be dragged onto a screen (Windows)**
+- Windows blocks dragging from Explorer into a program that runs as administrator. Close StageWall Production and start it from its normal shortcut. If it still happens, open the shortcut's **Properties ▸ Compatibility** and untick **Run this program as an administrator**.
+- Double-clicking a screen in the 3D view to load media works either way.
+
+**A display computer doesn't appear in Production**
+- Both computers must be on the same network, and the network must be **Private** on Windows.
+- Allow the app on the network: Local Network on a Mac, Firewall (Private networks) on Windows.
+- Type the Director's IP address on StageWall Display's status screen.
+
+**macOS says the app can't be opened**
+Use **Open Anyway** (macOS 15 and later) or right-click ▸ **Open** (macOS 13 to 14), as described in [Install](#mac).
+
+**Windows says "Windows protected your PC"**
+Click **More info** ▸ **Run anyway**.
+
+### Sending a crash report
+
+1. In StageWall Production or StageWall Display, choose **Help ▸ Save Crash Report…** On a display computer it's also in the StageWall Display menu in the menu bar (Mac) or system tray (Windows).
+2. Save the .zip, and send it with a line about what you were doing when it happened.
+
+The report holds the app's version, the computer's system, graphics card and displays, StageWall's log (which can name files and network addresses), and the last crash files. A crash file is a small copy of the app's memory at that moment, so it can hold pieces of the show. StageWall never sends anything by itself. If a display computer crashed, save the report on that computer.
