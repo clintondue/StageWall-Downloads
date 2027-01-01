@@ -1,6 +1,6 @@
 # StageWall manual
 
-**Version 1.5.0 · for Mac (Apple silicon and Intel) and Windows**
+**Version 1.5.1 · for Mac (Apple silicon and Intel) and Windows**
 
 StageWall Production is a **Virtual Stage** and playback system for LED screens. You build your LED stage in 3D, put content on its screens, map the outputs, and play the show live on display computers across the network.
 
@@ -65,8 +65,8 @@ There is also a web version, **StageWall Previz**, for designing and showing a s
 
 | | Mac (macOS) | Windows |
 |---|---|---|
-| **StageWall Production** | `StageWall-Production-1.5.0-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Production Setup.exe` |
-| **StageWall Display** | `StageWall-Display-1.5.0-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Display Setup.exe` |
+| **StageWall Production** | `StageWall-Production-1.5.1-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Production Setup.exe` |
+| **StageWall Display** | `StageWall-Display-1.5.1-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Display Setup.exe` |
 
 - **Installers:** [StageWall-Downloads ▸ latest release](https://github.com/clintondue/StageWall-Downloads/releases/latest).
 
@@ -178,7 +178,7 @@ Documents/StageWall/Gala Night/
 
 - **Load media in Ash View, the 3D view of your stage:** double-click a screen and choose **Load media…** (or **Add media as a layer…**), or drag a file from your computer onto the screen. The view shows which screen it will load on; dropped beside the screens, it goes to the selected one.
 - Load media per screen: select a screen and use **Load media for this screen** in the inspector, or drop an image or video onto the 3D view. Drop an OBJ file to import a 3D model. A screen left on **Default** shows the show's default content.
-- **Screens are shared by all scenarios.** Adding, duplicating, deleting or renaming a screen, changing its size (panels, panel size, pixel pitch, curve), or moving or turning it applies to every scenario. Each scenario keeps its own content and media for each screen.
+- **Screens are shared by all scenarios.** Adding, duplicating, deleting or renaming a screen, changing its size (panels, panel size, pixel pitch, curve), moving or turning it, or switching it on or off applies to every scenario. While the timeline plays, a screen can't be switched on or off: pause first. **LED pixel look** and **People for scale** are the same in every scenario too. Each scenario keeps its own content and media for each screen.
 - **Several screens at once:** Ctrl-click (Cmd on a Mac) screens in the list or the 3D view, Shift-click in the list for all in between, or press **Select several** above the list and click them. **Ctrl/Cmd+A** selects all, **Esc** goes back to one. Drag the handles to move or turn them together. The inspector moves them by a distance, lines them up with the main one, spaces them evenly or with a fixed gap, and gives them all the same panels, panel size or pitch. **Delete** removes them all. **Undo** takes each step back.
 - **Curved screens:** a screen's **Curve** can be a **Single curve** (one angle across the whole screen) or **Multiple points**. With multiple points, the screen is split into sections, each with its own number of panels and its own angle. Positive angles wrap toward the audience, negative away.
 - **Layers and crawl text:** each screen can stack layers on top of its content (Inspector ▸ Layers ▸ **+ Add layer**). A layer can be media, a test pattern, colour bars, a hue sweep, rings, a text crawl or black, each with its own fit. A layer can be shown or hidden and moved up or down. Layers appear as their own timeline rows and reach the 3D view, the outputs and the display computers.
@@ -189,7 +189,7 @@ Documents/StageWall/Gala Night/
 - **Layer fades:** set **Fade in** and **Fade out** in seconds for each layer. The timeline shows them as slopes.
 - **Keyframes:** move a layer, or change its size, opacity or rotation over time. Put the playhead at a moment, press **Add at playhead** under **Keyframes**, move the playhead and change the values: that adds the next keyframe. The diamonds on the timeline are the keyframes; drag them to change their time. The movement to the next keyframe can be **Smooth**, at a **Steady speed**, or a **Jump**.
 - **Rotation, crop and mask:** turn a layer round its middle, cut its edges off in percent, or give it a shape: rectangle, rounded corners, ellipse, diamond or triangle, with a soft edge and inverted if you like. With **Another layer** as mask, a layer shows only where that other layer has a picture, such as a PNG with see-through parts.
-- **Properties in a pop-up window:** double-click a screen's or a layer's name on the timeline, or a sound's name or wave. For a layer the window shows only that layer. For a sound it shows its length, format, volume (type it in percent if you like), mute and **pan** (left to right; it snaps to the centre, which a line marks) and the output channels it plays on; that goes for the scenario's audio, extra tracks and the sound of a video. Drag it by its title; Esc or ✕ closes it.
+- **Properties in a pop-up window:** double-click a screen's or a layer's name on the timeline, or a sound's name or wave. For a layer the window shows only that layer. For a sound it shows its length, format, volume (type it in percent if you like), mute and **pan** (left to right; it snaps to the centre, which a line marks) and the output channels it plays on; that goes for the scenario's audio, extra tracks and the sound of a video. Drag it by its title; Esc or ✕ closes it. A clip on several screens has one sound, so what you set on one screen goes for all of them.
 - **Live input:** a screen's content can be **Live input (camera, capture card, NDI®, Spout, Syphon)**. Each computer that shows it uses its own input of that name, so a display computer shows the capture card plugged into it, and Production shows its own for the preview. On a Mac, allow camera access the first time.
 - **Media formats:** the show runs on HAP video, WAV audio and PNG pictures. Anything else you add is converted by itself. See [Media formats](#media-formats).
 - **NDI sources** on the network can be a Live input too, received by StageWall itself. See [Showing an NDI source](#showing-an-ndi-source).
@@ -201,14 +201,14 @@ StageWall Production plays three kinds of media, and converts everything else to
 
 | You add | It becomes |
 |---|---|
-| Video: MP4, MOV (H.264, HEVC, ProRes, DNxHD…), MKV, WebM, AVI, MXF, MPEG, MTS, WMV, and pictures that move (GIF, PNG, WebP, AVIF) | **HAP** (.mov), or **HAP Alpha** if it has transparency |
-| Audio: MP3, M4A, AAC, FLAC, OGG, AIFF, WMA, or a video file | **WAV** (24-bit if the source is, otherwise 16-bit) |
+| Video: MP4, MOV (H.264, HEVC, ProRes, DNxHD…), MKV, WebM, AVI, MXF, MPEG, MTS, WMV, FLV, 3GP, OGV, and pictures that move (GIF, PNG, WebP, AVIF) | **HAP** (.mov), or **HAP Alpha** if it has transparency |
+| Audio: MP3, M4A, AAC, FLAC, OGG, AIFF, WMA, AC-3, DTS, TrueHD and others, or a video file | **WAV** (24-bit if the source is, otherwise 16-bit) |
 | Pictures: JPEG, WebP, AVIF, GIF, BMP, SVG, TIFF, TGA, PSD, EXR, DPX, JPEG 2000, ICO | **PNG** |
 | HAP Q and HAP Q Alpha | **HAP** and **HAP Alpha** |
 | HAP and HAP Alpha (.mov), WAV and PNG | Used as they are |
 
-- **Transparency is kept** from ProRes 4444 and 4444 XQ, HEVC with alpha, HAP Alpha, Notch LC, QuickTime Animation, CineForm, PNG in MOV, JPEG 2000, FFV1, Ut Video, MagicYUV and uncompressed RGBA. And from WebM (VP8 and VP9).
-- **You can keep working.** Conversion runs in the background, one file at a time, with its progress at the bottom of the window and a **Cancel** button. Production previews the original meanwhile, if it can play it, and swaps in the converted file at the same moment of the show. With no show playing on this computer it uses the whole processor, below other programs. The usual formats are converted by StageWall itself; what it can't read yet goes to FFmpeg, and is listed in `ffmpeg-needed.txt` in the app's data folder.
+- **Transparency is kept** from ProRes 4444 and 4444 XQ, HEVC with alpha, HAP Alpha, Notch LC, QuickTime Animation, CineForm, PNG in MOV, JPEG 2000, FFV1, Ut Video, MagicYUV, DXV 3, Flash VP6, WebM (VP8 and VP9) and uncompressed RGBA.
+- **You can keep working.** Conversion runs in the background, one file at a time, with its progress at the bottom of the window and a **Cancel** button. Production previews the original meanwhile, if it can play it, and swaps in the converted file at the same moment of the show. With no show playing on this computer it uses the whole processor, below other programs. What it can't read is listed in `not-read.txt` in the app's data folder.
 - **Display computers only get the converted file**, so a new video appears on the outputs once it's ready. Convert before the show, not during it.
 - **Projects from before** are converted when you open them. Display computers keep playing the old files until the new ones are ready.
 - **Size and frame rate** stay the same. Nothing is scaled. The largest video is 16384 px on a side.
@@ -233,11 +233,24 @@ A show playing on the same computer comes before converting. The converter then 
 Keep projects and display computers on an SSD, NVMe for 4K and larger, and use a wired network: 1 Gb/s copies about 6 GB a minute, 10 Gb/s about ten times that.
 
 Good to know:
-- WebM transparency is lost: use ProRes 4444 or HAP Alpha.
 - HDR video isn't tone-mapped, so convert it to SDR first.
 - HEIC photos aren't supported: save them as JPEG or PNG.
 
-What StageWall doesn't convert itself goes through a separate program, [ffmpeg](https://ffmpeg.org) (LGPL 2.1), included in StageWall Production. Its licence is next to it in the app's `bin` folder.
+**What StageWall can read.** It converts everything with its own code, the video chip and the decoders of the computer. No other program is needed.
+
+| | Formats |
+|---|---|
+| Today's video | H.264, H.265 (HEVC, also interlaced), AV1, VP8, VP9 |
+| Editing and playback | ProRes, DNxHD and DNxHR, CineForm, Notch LC, HAP, DXV 3 (Normal and High Quality, with and without transparency), QuickTime Animation, DV, FFV1, HuffYUV, Ut Video, MagicYUV, JPEG 2000, Motion JPEG, uncompressed |
+| Broadcast and discs | MPEG-1, MPEG-2, VC-1 |
+| Older video | DivX, Xvid and MPEG-4, DivX 3, WMV 7 to 9, Sorenson Video 1 and 3, Flash (also VP6), H.263, Theora, Cinepak |
+| Sound | AAC, MP3, MP2, Opus, Vorbis, FLAC, Apple Lossless, Dolby Digital (AC-3 and E-AC-3), DTS, TrueHD, Windows Media, Speex, WavPack, True Audio, WAV, AIFF |
+
+- **H.265 works on every computer:** where the video chip can't read it, StageWall decodes it itself.
+- **Windows Media Audio Professional, Lossless and Voice** are only read on Windows.
+- **RealVideo can't be read.** Neither can Sorenson Video 3 files with a watermark. Export those as H.264, ProRes or HAP.
+- **Of Dolby Atmos and DTS-HD sound**, StageWall takes the ordinary surround sound that is in the same file.
+- **The graphics card helps** to write the HAP pictures. For each longer video StageWall first measures whether that is quicker on this computer. While a show plays, the card is left to the show. The log in the crash report tells how long each step took.
 
 ### Showing an NDI source
 
@@ -272,13 +285,13 @@ Add a **PDF**, **PowerPoint** or **Keynote** file (.pdf, .pptx, .ppt, .ppsx, .pp
 
 Change slides with **← →**, **Page Up / Page Down** (most presenter clickers), the **‹ 3 / 24 ›** buttons by the play button, the layer's own buttons in the inspector, or show control. While slides are on the outputs, **Shift + ← →** moves the timeline.
 
-**PowerPoint files play inside StageWall. PowerPoint doesn't have to be installed.** StageWall draws the slides itself; LibreOffice's slide engine is included as a backup, without a window of its own. Every display computer plays the file itself, and all of them stay on the same step.
+**PowerPoint files play inside StageWall. PowerPoint doesn't have to be installed.** StageWall draws the slides itself. Every display computer plays the file itself, and all of them stay on the same step.
 
-- **The animations and transitions in the file play as they are written there**: what moves, from where, how long, and whether it waits for a click or starts by itself. That goes for .pptx, .ppsx and .key files. Each thing on a slide is drawn once and then moved by the graphics card.
+- **The animations and transitions in the file play as they are written there**: what moves, from where, how long, and whether it waits for a click or starts by itself. That goes for .pptx, .ppsx and .key files. Text that comes letter by letter, word by word or line by line plays that way too. Each thing on a slide is drawn once and then moved by the graphics card.
 - **→ goes to the next click**, as in PowerPoint. Slides with a time go on by themselves.
 - **It shows at once on Go.** Every computer opens the presentations of the coming scenarios ahead of time and keeps them waiting at slide 1. How many depends on its memory: about 2 with 8 GB, 5 with 16 GB, 8 with 32 GB. The layer says **Ready** in the inspector.
-- **Videos and sounds** in the slides are played by StageWall, from the display computers, with their volume control. A video starts when its slide has come in, or at its click. MP4 (H.264), MP3 and WAV play as they are. ProRes, Animation and HAP videos play too, also **see-through ones** (ProRes 4444 and 4444 XQ, HEVC with alpha, HAP Alpha, Notch LC, QuickTime Animation): each computer makes them ready once, when the file is opened, which takes a while for long videos. Animated pictures (GIF, PNG, WebP, AVIF) move on the slide.
-- **Not everything looks exactly the same as in PowerPoint.** 3D transitions are drawn more simply, a few special ones (such as Vortex or Origami) become a fade or a flip, and effects that change a colour don't show. Old .ppt files and OpenDocument .odp files are read by StageWall itself, with their animations and slide changes; LibreOffice's slide engine opens one only if that fails. Install the presentation's fonts on every display computer. Go through each file once before the show.
+- **Videos and sounds** in the slides are played by StageWall, from the display computers, with their volume control. A video starts when its slide has come in, or at its click. MP4 (H.264), MP3 and WAV play as they are. ProRes, Animation and HAP videos play too, also **see-through ones** (ProRes 4444 and 4444 XQ, HEVC with alpha, HAP Alpha, Notch LC, QuickTime Animation): each computer makes them ready once, when the file is opened, which takes a while for long videos. A video that was trimmed in PowerPoint or Keynote plays only the part that was kept, and stays on the last picture of it. Animated pictures (GIF, PNG, WebP, AVIF) move on the slide.
+- **Not everything looks exactly the same as in PowerPoint.** 3D and special transitions (such as Curtains, Vortex or Origami) are StageWall's own drawing of them, close but not the same picture by picture, and links don't work. A font saved inside the file is used if it isn't packed; otherwise install it on each computer. Something that PowerPoint shows when a button on the slide is clicked (a trigger) comes with the next clicks, after those of the slide. Old .ppt files and OpenDocument .odp files are read by StageWall itself, with their animations and slide changes. A picture on a slide that can't be read is left out, and the layer says which slide. Install the presentation's fonts on every display computer. Go through each file once before the show.
 - **When it must be exactly PowerPoint:** set **Play with** on the layer to **PowerPoint**. The real program then plays the file on every display computer that has it, and sends its live picture to those that don't. Its sound comes straight from that computer, not through StageWall's volume; if main and backup both run it, open only one at the mixer. PowerPoint must be activated, and on a Mac StageWall needs **Screen Recording** and **Automation** in System Settings ▸ Privacy & Security.
 
 **Keynote files play inside StageWall too, on Windows and Mac. Keynote doesn't have to be installed.** The .key file stays a Keynote file: it is kept in the project's `keynote` folder, sent to the display computers as it is, and opened there by StageWall itself.
@@ -336,7 +349,7 @@ NDI® is a registered trademark of Vizrt NDI AB. More about NDI: [ndi.video](htt
 
 ### Wall Patch
 
-Click **Wall Patch** in the top bar to open it in its own window. The **3D stage shows the Composition**: each LED screen shows its own real-size area of it. The **outputs** are what goes to your devices.
+Click **Wall Patch** in the top bar to open it in its own window. Like every window StageWall opens, except the outputs, it stays in front of the main window; move it aside, or to another monitor. The **3D stage shows the Composition**: each LED screen shows its own real-size area of it. The **outputs** are what goes to your devices.
 
 - **Screens (outputs):** add as many as you need with **+ Screen**. Each one has:
   - its own resolution;
@@ -369,7 +382,7 @@ A computer with an up-to-date browser, such as Chrome, Edge, Firefox or Safari, 
 
 ### What you can do
 
-- Build the stage from flat, curved, ribbon, column, floor, ceiling, arc and cylinder screens, import OBJ models, and add people for scale.
+- Build the stage from flat, curved, ribbon, column, floor, ceiling, arc and cylinder screens, import OBJ models, and add people for scale. The models, the people and the LED pixel look are the same in every scenario. Tick a model in the list on the left to show or hide it.
 - Put pictures, videos, test patterns and layers on the screens, and add sound.
 - Make scenarios with crossfades, and play them with **Go** or the keys 1–9.
 - Look at the stage from front of house, wide, side or top, or move the camera freely.
@@ -430,7 +443,7 @@ From its card you can:
 - **Identify** it: show the computer's name on its outputs.
 - Switch **Audio on / Audio off** and set its **Volume**. Each display computer with audio on plays the show's audio and the sound of **all** its videos, also of screens it doesn't show, from its own sound output, in sync. If you hear a sound twice, mute it on the timeline or switch one display's audio off. The timeline's volume only changes the sound on the Production computer. **When StageWall Display runs on the same computer as Production, the sound comes from StageWall Display**, so it goes on when Production is closed; Production is silent meanwhile, and plays the sound itself again if that display stops or its audio is off. There, the timeline's volume and mute control the display's sound too.
 - **Sound output:** choose which sound output of that computer the show plays on, such as an audio interface or an HDMI display. **None** keeps that computer silent. **Sound output of this computer** at the top is for Production itself, and **File ▸ Preferences ▸ Audio** shows all computers together. If the chosen output is unplugged, the sound goes to the computer's default output, and back when it returns.
-- **Audio channels:** with an audio interface of more than 2 channels, press **Audio channels** above the timeline (or open **File ▸ Preferences ▸ Audio**) to send each track to its own outputs: a pair such as 3–4, one channel (mono), or the file's own channels one to one. There you can also **add more audio tracks** to a scenario, for example music on 1–2 and a click on 3. A computer with fewer channels plays the track on 1–2.
+- **Audio channels:** with an audio interface of more than 2 channels, press **Audio channels** above the timeline to send each track to its own outputs. The list shows StageWall Production and every display computer, each with its sound output: choose **Production** or **Display 1** and the sound plays only there, or **Every computer** (as it is at first). The channels are a pair such as 3–4, one channel (mono), or the file's own channels one to one. There you can also **add more audio tracks** to a scenario, for example music on 1–2 and a click on 3. A computer with fewer channels plays the track on 1–2.
 - **Audio delay:** a time in milliseconds for each computer, to match the picture when LED processors show it later. One frame at 50 Hz is 20 ms.
 - **Spare display computer:** press **Use as spare** on a display computer without outputs. It downloads all media of the show and waits. When a display computer that shows something disappears from the network, the spare opens its outputs after about 3 to 7 seconds, at the show's own time. Connect the spare's outputs to the backup inputs of your LED processors, and use a computer with at least as many outputs. Production has to be running. When the other computer is back, press **Give them back**.
 - Use **Remote control**: see its screens as live video (up to 30 pictures a second) and use its mouse and keyboard. On a Windows display computer, ⌘ is sent as Ctrl.
@@ -454,6 +467,7 @@ The window says **Ready for the show**, or lists what to fix with a button that 
 
 - Everything is sent automatically: the show, every edit, Go, play and pause, seeking and the clock.
 - Each display computer downloads only the media its own outputs need. Files are identified by their content (SHA-256), checked after download and kept on its disk, so nothing downloads twice, even after a restart. They only receive HAP, WAV and PNG files, plus 3D models.
+- **Large files come in pieces** over several connections at once. After a break in the network, or when one of the computers starts again, a transfer goes on where it stopped.
 - **One copy on a shared computer:** when StageWall Display runs on the Production computer, it uses the project's own media files instead of copying them. If the project is on the same drive as the Display's storage, the files keep playing there even if you delete the project. On another drive, that drive has to stay connected.
 - **New media is sent as soon as it is converted,** also while a show plays. A bar at the bottom of Production's window shows the percentage and the time left, first while the file is prepared (read once for its fingerprint), then while it is sent.
 - **Preparing:** Production reads each media file once to give it its fingerprint, and remembers it. Opening the same project again reads only files that are new or changed.
