@@ -1,6 +1,6 @@
 # StageWall manual
 
-**Version 1.5.1 · for Mac (Apple silicon and Intel) and Windows**
+**Version 1.5.2 · for Mac (Apple silicon and Intel) and Windows**
 
 StageWall Production is a **Virtual Stage** and playback system for LED screens. You build your LED stage in 3D, put content on its screens, map the outputs, and play the show live on display computers across the network.
 
@@ -65,8 +65,8 @@ There is also a web version, **StageWall Previz**, for designing and showing a s
 
 | | Mac (macOS) | Windows |
 |---|---|---|
-| **StageWall Production** | `StageWall-Production-1.5.1-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Production Setup.exe` |
-| **StageWall Display** | `StageWall-Display-1.5.1-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Display Setup.exe` |
+| **StageWall Production** | `StageWall-Production-1.5.2-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Production Setup.exe` |
+| **StageWall Display** | `StageWall-Display-1.5.2-AppleSilicon.pkg` (M1 and later) or `-Intel.pkg`, or the `.dmg` | `StageWall Display Setup.exe` |
 
 - **Installers:** [StageWall-Downloads ▸ latest release](https://github.com/clintondue/StageWall-Downloads/releases/latest).
 
@@ -176,12 +176,19 @@ Documents/StageWall/Gala Night/
 
 ### Screens and media
 
+- **The bottom panel's height:** drag its top edge up to see more tracks, or down for a larger 3D view. Double-click the edge for the usual height. It is remembered on this computer.
 - **Load media in Ash View, the 3D view of your stage:** double-click a screen and choose **Load media…** (or **Add media as a layer…**), or drag a file from your computer onto the screen. The view shows which screen it will load on; dropped beside the screens, it goes to the selected one.
 - Load media per screen: select a screen and use **Load media for this screen** in the inspector, or drop an image or video onto the 3D view. Drop an OBJ file to import a 3D model. A screen left on **Default** shows the show's default content.
 - **Screens are shared by all scenarios.** Adding, duplicating, deleting or renaming a screen, changing its size (panels, panel size, pixel pitch, curve), moving or turning it, or switching it on or off applies to every scenario. While the timeline plays, a screen can't be switched on or off: pause first. **LED pixel look** and **People for scale** are the same in every scenario too. Each scenario keeps its own content and media for each screen.
 - **Several screens at once:** Ctrl-click (Cmd on a Mac) screens in the list or the 3D view, Shift-click in the list for all in between, or press **Select several** above the list and click them. **Ctrl/Cmd+A** selects all, **Esc** goes back to one. Drag the handles to move or turn them together. The inspector moves them by a distance, lines them up with the main one, spaces them evenly or with a fixed gap, and gives them all the same panels, panel size or pitch. **Delete** removes them all. **Undo** takes each step back.
 - **Curved screens:** a screen's **Curve** can be a **Single curve** (one angle across the whole screen) or **Multiple points**. With multiple points, the screen is split into sections, each with its own number of panels and its own angle. Positive angles wrap toward the audience, negative away.
 - **Layers and crawl text:** each screen can stack layers on top of its content (Inspector ▸ Layers ▸ **+ Add layer**). A layer can be media, a test pattern, colour bars, a hue sweep, rings, a text crawl or black, each with its own fit. A layer can be shown or hidden and moved up or down. Layers appear as their own timeline rows and reach the 3D view, the outputs and the display computers.
+- **Mapping, one clip on several screens:** double-click beside the screens in the 3D view (zoom out if they fill it). Choose a type and a video or picture, type a name if you like, and tick the screens it goes on (the ones you had selected are ticked). The name shows in the Mapping menu and on the timeline.
+  - **Direct:** every screen shows the whole clip.
+  - **Feed:** a window opens with the clip on the left and the screens on the right. Each screen starts with one rectangle, side by side on the clip. Drag a rectangle on the left to choose its part of the clip, and on the right to place it; a screen can have several. Hold **Shift** while you drag a corner to keep the rectangle's shape. **Ctrl-click** (Cmd on a Mac) chooses several, to move, resize (by the corners of the box round them), nudge, duplicate, flip, turn or delete them together. **Cut │** and **Cut ─** divide a rectangle where you click it, **Link sizes** (on to begin with) makes a new size on one side change the other in the same proportion, **1:1 pixels** shows the clip pixel for pixel, and there are buttons to flip, turn by 90°, duplicate and delete. Arrow keys nudge, with Shift by 10 pixels. With **Snap** on, rectangles snap to the edges and the middle of the clip, the screen and each other, and a dashed line shows where.
+  - **Parallel:** the clip is sent straight onto the stage from a frame in front of it, and keeps its size however far it goes. Each screen shows the part that lands on it, also when it is angled, curved or further back, and the gaps between screens stay gaps in the picture. The frame first covers all its screens. Move and turn it with the same handles as a screen, or type its width, height, position and aim in the inspector. With **Lock aspect ratio** on, width and height change together; off, the picture can be stretched, and **Clip's own shape** undoes that. **Fit to screens** covers the screens again, **From the front** and **From above** (for floors) turn it. When a screen moves, its part of the picture follows.
+  - A mapping is a layer on each of its screens, with its own place on the timeline, fades and opacity. Each scenario has its own mappings. The menu lists them, to change the screens, the clip or the rectangles, or to remove them. A new clip can have another size: in a Feed every screen keeps its part of the picture, and in Parallel the frame takes the new clip's shape, unless you gave it its own.
+  - Every display computer needs StageWall Display 1.5.2 or newer: an older one shows the whole clip on each screen of a Feed or Parallel mapping. StageWall Previz does that too for now.
 - **Layer names:** type a name in the box at the top of a layer. The timeline shows it. An empty box goes back to Layer 2, Layer 3 and so on.
 - **Layer size and position:** every layer has its own **X**, **Y**, **Width** and **Height** in the screen's pixels, measured from the screen's top left corner. **Fill screen** covers the whole screen again, **Centre** puts the layer in the middle. What hangs over the edge of the screen is cut off. **Delete layer** removes the layer; Undo brings it back with its media.
 - **Layer opacity and blend:** every layer has an **Opacity** slider (double-click it for 100%) and a **Blend** menu: Normal, Add, Screen, Multiply, Overlay, Lighten, Darken, Soft light and Difference. The outputs follow while you drag.
@@ -309,6 +316,7 @@ Change slides with **← →**, **Page Up / Page Down** (most presenter clickers
 
 ### Scenarios
 
+- **Duplicate a scenario:** right-click its name and choose **Duplicate**. The copy has the same content, media, layers, mappings and sounds, comes right after it and opens for editing, so you can type its name. The numbers of the scenarios after it go up by one. A timecode isn't copied.
 - **Change the order:** drag a scenario by its name to another place in the list, or press Alt + ↑ / ↓ on it. What plays goes on. The scenario's number, for keys 1–9 and show control (`/go/2`), follows its place.
 - **Go** (or a scenario's number key, 1–9) plays a scenario from its start on everything: the outputs, the display computers and Production's own view. The playing scenario shows as a solid blue row with ▶.
 - **Clicking another scenario's name** opens it for editing while the show keeps running. Production's view and timeline show the scenario you clicked, while the outputs and display computers keep playing the one you pressed Go on. Your edits reach the outputs when you press Go on that scenario.
@@ -409,7 +417,7 @@ Press **Save** to keep a show: with media it becomes one **.zip** with everythin
 
 - **From Production to StageWall Previz:** **File ▸ Export for StageWall Previz…** (Cmd/Ctrl+Shift+E) saves one **.zip** with the show and all its media. Open it in Previz with **Open** and everything is there, media included. A project's own .json also opens in Previz, but without its media: a .json never contains media files.
 - **From StageWall Previz to Production:** save in Previz (a show with media saves as a .zip) and **Open** it in Production. Production makes a project folder for it and copies the media in.
-- Screens, scenarios, media, models, timeline and audio come through both ways. The web version has no Wall Patch, but it keeps the mapping in the file. Previz shows layers as Production does, with their opacity, blending, size, position, rotation, crop, mask, times, fades and keyframes. Extra audio tracks and audio channels are kept in the file, but Previz doesn't play them.
+- Screens, scenarios, media, models, timeline and audio come through both ways. The web version has no Wall Patch, but it keeps the Wall Patch in the file. Previz shows layers as Production does, with their opacity, blending, size, position, rotation, crop, mask, times, fades and keyframes. Extra audio tracks and audio channels are kept in the file, but Previz doesn't play them.
 
 ---
 
@@ -629,7 +637,7 @@ Click **More info** ▸ **Run anyway**.
 - **Help ▸ Check for Updates** looks for a newer release, downloads the installer for your computer and checks it. You then choose **Install Now**, **When I Close StageWall** or **Not Now**. Your project is saved first, and a copy of it is kept.
 - Production also looks by itself, a minute after it starts and every 6 hours. **Later** means that it doesn't ask about that version again. To switch it off, untick **Help ▸ Check for Updates Automatically**.
 - **Never during a show:** while something plays on an output, or the show is locked, StageWall doesn't look for, offer or install updates, for display computers either.
-- **Help ▸ Go Back to a Previous Version** lists earlier releases and installs the one you choose. Your projects stay. A show saved by the newer version opens in the earlier one, without what that version doesn't have; the show as the earlier version left it is in **File ▸ Restore a Previous Version**. Without internet, it lists the installers that are still in your Downloads folder. On a Mac, versions before 1.4.1 open as a disk image: drag StageWall Production onto Applications and choose **Replace**.
+- **Help ▸ Go Back to a Previous Version** lists the earlier releases that are still on the downloads page and installs the one you choose. Your projects stay. A show saved by the newer version opens in the earlier one, without what that version doesn't have; the show as the earlier version left it is in **File ▸ Restore a Previous Version**. Without internet, it lists the installers that are still in your Downloads folder. On a Mac, versions before 1.4.1 open as a disk image: drag StageWall Production onto Applications and choose **Replace**.
 - Then bring the display computers to the same build with **Update StageWall Display** in Screen Deck.
 
 ### Sending a crash report
